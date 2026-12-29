@@ -154,9 +154,13 @@ for dataset in sources:
     assert sum(gain(dataset,"D",seg) for seg in (six,remaining))==num(dataset,"DU")-num(dataset,"D")
 export("table1.csv",table1)
 export("table2.csv",table2)
-export("figure2.csv",follow)
+# Keep the labels in the frozen evidence and publish the article labels alongside them.
+article_labels = {"H12": "H1", "H13": "H2"}
+export("figure2.csv", [dict(row, protocol_id=row["hypothesis"],
+                             hypothesis=article_labels[row["hypothesis"]]) for row in follow])
 export("figure3.csv",by_path)
-export("figure4.csv",[r for r in main if r["verdict"]=="SUPPORTED"])
+export("figure4.csv", [{("protocol_id" if k == "hypothesis" else k): v for k, v in row.items()}
+                        for row in main if row["verdict"] == "SUPPORTED"])
 export("table_S10.csv",s10)
 (out/"precision.json").write_text(json.dumps(precision,indent=2)+"\n",encoding="utf-8")
 print("Verified the 24 initial and 8 independent contrasts. Exported Tables 1, 2, S10 and Figures 2-4.")
