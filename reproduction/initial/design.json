@@ -1,0 +1,48 @@
+{
+  "sources": [
+    "COCO",
+    "OI"
+  ],
+  "paths": [
+    "BA",
+    "CB",
+    "AC",
+    "ACB",
+    "BAC",
+    "CBA",
+    "ABCA",
+    "BCAB",
+    "ABCAB",
+    "BCABC",
+    "AAB",
+    "BAA",
+    "BBC",
+    "CBB",
+    "CCA",
+    "ACC",
+    "ACBA",
+    "BACB",
+    "BACAB",
+    "ACBBC"
+  ],
+  "methods": [
+    "S",
+    "U",
+    "PRE_MIN",
+    "PRE_7",
+    "PRE_29",
+    "BIT_DIFF",
+    "SHUFFLE",
+    "B3_MEAN",
+    "DIRECT_REFIT"
+  ],
+  "blocks": 40,
+  "request_count": 160000,
+  "seeds": [
+    11,
+    23,
+    37,
+    53,
+    71
+  ]
+}

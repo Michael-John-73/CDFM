@@ -1,0 +1,3 @@
+dataset,unique_starts,start_failures,n,final_bits,incorrect_bits,ber,one_bit_failures,failures,success_success,success_failure,failure_success,failure_failure,bit_change_matches_pre_final_ber,checked_end_prefix_pairs,pre_final_access_records
+COCO,4000,0,80000,20480000,79308,0.0038724609375,14628,30015,47533,10651,2452,19364,80000,40000,80000
+OI,4000,0,80000,20480000,116562,0.00569150390625,15010,32284,45098,11233,2618,21051,80000,40000,80000

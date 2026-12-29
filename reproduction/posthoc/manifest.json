@@ -1,0 +1,20 @@
+{
+  "files": {
+    "README.md": "5aee7bfd6cb07c037bc11f6dc5a512ed4a22c8b1fa6dc9deecd76b3ef65876da",
+    "data/COCO.npz": "c2604db311918ea4ffa97f6e8623233d351f8d94d54b3af977b85efa75e918ab",
+    "data/OI.npz": "d05dfbe23122243bc5dd8f801e2d339920738d2246a3aacb9b31206584c1488e",
+    "data/design.json": "51bdc55f7f26baaecda72aea04a33ab112c439cfe77a3433949363b0b3f3271d",
+    "data/heads.npz": "a32dd1d542fe0a005e9e6de4227950767bd08aaa9c93a6c286ad95d309c3d89c",
+    "data/primary.npz": "6e2ca3c70fc6fbbc403e96d253c4c4ef950829158f63647997ee0dbbbfb62a11",
+    "expected/contrasts.csv": "e9f68f5679d1cdae80416f444e6d4e0fdc2d4ac2f482de90f19f023903dd82eb",
+    "expected/ds_rank_sha256.json": "6d429859ccea8d013e291103c0a0176540f6135522386009bb34f745e3fc2d7d",
+    "expected/posthoc_blocks.csv": "6c27ff4219ca0a6859e75adecfce1a0398378c06d4aecf2d32b967ba892306bc",
+    "expected/regroup_counts.csv": "a80ed02c0fde2aa7c4dbd05a82b7dee98e5095d7a0a320a601569fba4150bc20",
+    "followup.py": "b76b6fd7f2a7469a0a0fc50ebd9d72579d51ca9275ed6991e608b175ed31c1e7",
+    "primary.py": "b6418db071029f99f8eddbda512432e9da4696fa4456f51f5820f2975859da85",
+    "regroup.py": "32f27f67d2907c53450e9025f3131afa8b8d2a4c2a3357466b7d9fea3c648884",
+    "requirements.txt": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3",
+    "run.py": "f3d03b709d2f7924f7480239de088298316149535ddf55b3008903a7b6dde2fa",
+    "verify_article.py": "2bf43a8e6937324b1cbf6b517bb0173ed2b151e2622a524d0be321ec43d4aa12"
+  }
+}

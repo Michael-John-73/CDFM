@@ -1,0 +1,5 @@
+dataset,stratum,n,S,U
+COCO,failure_failure,19364,3360,4838
+COCO,success_failure,10651,1289,1156
+OI,failure_failure,21051,3761,5208
+OI,success_failure,11233,1256,1081

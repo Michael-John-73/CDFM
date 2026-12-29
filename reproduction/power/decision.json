@@ -1,0 +1,14 @@
+{
+  "eligible_pairs": 25,
+  "fixture": false,
+  "n_coco": 8000,
+  "n_oi": 2000,
+  "reason": "POWERED",
+  "seed": 20261219,
+  "simulations_per_scenario": 10000,
+  "selection_basis": "full_prespecified_design",
+  "reported_families": [
+    "H12",
+    "H13"
+  ]
+}

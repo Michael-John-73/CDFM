@@ -1,0 +1,66 @@
+Decoder Margins Predict MBRS Failures and Guide Audits Under Repeated JPEG Recompression
+
+Reproduction package | Calculation from measured states
+
+Tested platform
+Windows 11 x64 (build 26300), Python 3.12.0 and NumPy 2.3.5.
+The optional strict GPU run used an NVIDIA GeForce RTX 5080, CUDA 12.8 and
+PyTorch 2.7.1+cu128. The follow-up plot uses Matplotlib 3.10.7. A Python environment
+with these packages can perform the calculations offline.
+
+Contents
+The file SHA256SUMS lists the remaining files and their hashes. The data
+directory contains numerical states, measurement arrays, development and
+evaluation outcomes, frozen weights and design information. DATA.md describes
+the arrays. The evidence directory holds reference summaries and a separate
+aggregate check. The Python files at the top level compute the results.
+README.md maps the output files to the article.
+The independent study is computed separately with reproduce_followup.py.
+See README.md and followup/DATA.md for the five policies, Table 6(a-b) and Figure 5.
+
+Complete analysis from the archive root with a new external output directory
+python -m pip install -r requirements-followup.txt
+python -I -B -X utf8 reproduce_all.py --out ../results
+
+The complete analysis includes MBRS_posthoc_reproduction, which checks
+the direct minimum-margin rule, Table 6(c), Table 13 and queue reassignments.
+See README.md for individual commands and interpretation.
+
+Primary study only
+1. Extract the entire ZIP to an empty directory and open a terminal there.
+2. Use a Python 3.12 environment. If NumPy is missing, install it with
+   python -m pip install -r requirements.txt
+3. Run the CPU calculation, specifying a new output folder.
+   python -I -B -u -X utf8 reproduce.py --engine portable --out ../results-portable
+4. To check the worked example independently, run
+   python -I -B -X utf8 check_queue.py ../results-portable
+5. With compatible CUDA and PyTorch installed, run the strict check.
+   python -I -B -u -X utf8 reproduce.py --engine cuda --out ../results-cuda
+
+Expected output
+The primary calculation prints MATCH when the checks pass. Validated runs
+record rank_digests_matched = 18 in report.json. The 32 contrasts comprise 24 supported
+confirmatory comparisons and eight descriptive estimates. On the CPU the
+primary calculation uses archived recurrent outputs. The fresh subfolder
+contains a separate NumPy evaluation from the weights. See fresh_comparison
+for changes in order and changes in selection. The CUDA route uses the newly
+computed recurrent outputs. The worked example has 100 requests and 200
+probabilities. The start model detects eight failures and the update detects
+nine. The verification uses the archived measurements. We retain the original access logs separately. It does
+not train the neural networks or regenerate the original photographs.
+
+Additional checks
+The main run writes boundary_checks.json for endpoint reuse and cutoff ties.
+The 80,000 endpoint-prefix matches cover 56,000 distinct endpoint requests.
+Some outcomes can be inferred retrospectively by joining paths in these data.
+S and U use no bit-change counts or cross-path observations. To recompute
+both policies separately for each path after the portable run, execute
+python -I -B -X utf8 check_path_inputs.py ../results-portable --engine numpy
+See README.md for the CUDA command and the coefficients used in selection.
+
+Independent planning, fixed-quota analysis, and development-only sensitivity
+Python 3.12 with requirements-followup.txt supports all three commands.
+python -I -B -X utf8 reproduce_followup_power.py --out ../results-followup-power
+python -I -B -X utf8 reproduce_followup.py --out ../results-followup --plot
+python -I -B -X utf8 reproduce_calibration_size.py --out ../results-calibration-size
+See README.md for the output guide and optional calibration benchmark.

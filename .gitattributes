@@ -1,0 +1,4 @@
+/reproduction/** -text
+/reproduction/**/*.npy binary
+/README.md text eol=lf
+/figures/*.png binary

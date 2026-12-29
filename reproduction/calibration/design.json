@@ -1,0 +1,50 @@
+{
+  "scope": "Post hoc, development-only calibration sensitivity for the fixed S and U models. No threshold or model selection.",
+  "calibration_source": "COCO calibration groups",
+  "evaluation_source": "Disjoint COCO comparator-selection groups, reused solely for descriptive diagnostics",
+  "n_calibration_groups": 1000,
+  "n_evaluation_groups": 1000,
+  "n_fitting_groups": 6000,
+  "paths": [
+    "BA",
+    "CB",
+    "AC",
+    "ACB",
+    "BAC",
+    "CBA",
+    "ABCA",
+    "BCAB",
+    "ABCAB",
+    "BCABC"
+  ],
+  "payloads_per_group": 2,
+  "queue_size": 100,
+  "checks": 10,
+  "methods": [
+    "S",
+    "U"
+  ],
+  "sizes": [
+    250,
+    500,
+    1000
+  ],
+  "resampling": "Paired prefixes of random permutations without replacement and paired prefixes of group bootstrap samples with replacement. One full reference fit per model.",
+  "replicates": 500,
+  "rng": "NumPy PCG64",
+  "permutation_seed": 491001,
+  "bootstrap_seed": 491002,
+  "timing_seed": 491003,
+  "metrics": [
+    "calibration intercept and slope",
+    "evaluation calibration slope",
+    "pooled and panel Brier loss",
+    "mean probability at rank 10",
+    "queue membership vs the full-reference top 10"
+  ],
+  "summaries": "Median, 2.5th and 97.5th percentiles, sample SD for repeated fits. Empirical sensitivity only.",
+  "clock": "perf_counter_ns",
+  "warmup_rounds": 5,
+  "timing_rounds": 100,
+  "timing": "Randomized complete blocks with paired nested group prefixes and random method/size order within each block. Time only refit._calibrate from prepared raw probabilities and labels. Include every measured fit. Report median, quartiles and paired median speed ratios."
+}

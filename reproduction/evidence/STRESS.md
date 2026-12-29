@@ -1,0 +1,11 @@
+# Post hoc queue sensitivity
+
+Run `python check_stress.py` from the `evidence` directory. The script recomputes the paired intervals and repartitioning summaries and reconciles the original counts with `quota.csv`. For request-level reconstruction, the package's `effects.py` uses the original group order, tie priorities, predictions and outcomes.
+
+## Original assignment
+
+`stress_original_blocks.csv` lists counts by source, block and method across all 20 paths. Each of 40 blocks per source represents 2,000 requests and 200 checks. Persistent denotes failure at both the penultimate and final steps. New denotes a successful penultimate decode followed by final failure. These terms refer to message outcomes, without assuming that individual error positions persisted. In `stress_intervals.csv`, subtract the comparator count from the U count in each block and divide by two to obtain additional detections per 1,000 requests. Each individual 95% interval uses the sample mean plus or minus 2.022690920036761 times the sample standard deviation divided by the square root of 40. These descriptive intervals use the original assignment only. They carry no simultaneous coverage or new confirmatory decision.
+
+## Repartitioned queues
+
+`stress_queues.csv` records detections among 8,000 checks per source and assignment. `stress_queue_summary.csv` contains the mean, sample standard deviation, minimum, median and maximum across the 100 assignments per source. Paired rows subtract the comparison method from U within each assignment. We fixed the original probabilities and labels throughout. We initialized one NumPy Generator with PCG64 seed 20261218. In the original source-group order, we applied 100 successive calls to `permutation(2000)` for COCO and then 100 for Open Images without resetting the generator. Each successive 50 groups formed a block. Both messages stayed together across all paths and policies. We selected the top ten per 100 requests within each path, resolving ties by the original SHA-256 priority and then the request identifier. We checked all GPU selections against a separate lexicographic sort and reproduced the original selections on the unpermuted order. Repeated assignments reuse the same data and do not provide independent replications. The registration, fitted models and sealed decisions are unchanged.
