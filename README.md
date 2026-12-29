@@ -1,10 +1,25 @@
 # Combining bit changes and decoder margins improves fixed-quota MBRS audit precision
 
-**Which 10 of 100 watermarked images should we check before the last JPEG recompression?** A single wrong bit makes a 256-bit message unusable when exact recovery is required. An average bit error rate cannot tell a verifier which messages will fail. We tested whether the decoder scores already available before the last operation help a verifier spend a fixed number of checks.
+**Which 10 of 100 verification requests should we check before the last JPEG recompression?** A single wrong bit makes a 256-bit message unusable when exact recovery is required. An average bit error rate cannot tell a verifier which messages will fail. We tested whether the decoder scores already available before the last operation help a verifier spend a fixed number of checks.
 
 Across 20 JPEG paths, combining bit changes with decoder margins found **1,429 additional failures on COCO** and **380 on Open Images** compared with D, which resolves equal counts by a fixed hash order. These totals apply to separate quotas for each path. We used the same number of checks for each policy. The gain concerns which requests we selected. We kept the watermark encoder and decoder fixed.
 
 [Reproduce the results](#reproduce-the-results) · [Source and measurements](./reproduction/) · [Initial aggregate results on Zenodo](https://zenodo.org/records/25762673)
+
+## Reading the article alongside the code
+
+The Introduction states the two hypotheses. Methods defines the ranking rule and the paired tests before Results reports their outcomes. Discussion and Conclusion explain how the allocation of checks affects the types of failures found. The figures and tables follow the references and author statements.
+
+| Question | Where to look in the manuscript PDF | Reproduction output or input |
+| --- | --- | --- |
+| Which requests enter the audit? | Methods, Eq. (5) and Algorithm 1 (p. 7), Figure 1 (p. 20) | [Frozen scores and change counts](./reproduction/followup/) and the worked example below |
+| Does the combined rule outperform each component? | Figure 2 (p. 20) and Table 1 (p. 22) | `figure2.csv` and `table1.csv` |
+| Which paths account for the gains? | Figure 3 (p. 21) | `figure3.csv` |
+| What motivated combining the signals? | Figure 4 (p. 21) | `figure4.csv` |
+| How many distinct images did the checks reach? | Table 2 (p. 22) | `table2.csv` |
+| What changes when paths compete for checks? | Table 3 (p. 22) and Supplementary Tables S12–S13 | `table3.csv`, `table_S12.csv` and `table_S13.csv` |
+
+The CSV files listed here are in the `manuscript/` subfolder of the [full run](#reproduce-the-results). The supplementary material has its own page numbering.
 
 ## How the policy works
 
@@ -117,16 +132,7 @@ For a shorter run covering only the new analysis and its controls, use `& $pytho
 
 For `DU`, the `caught` column should contain **25462** for `COCO` and **6562** for `OI`. The eight contrasts in `figure2.csv` should report `SUPPORTED`. Compare the numerical outputs across systems. PDF metadata and calibration timings can vary.
 
-| Manuscript item | Output under `../mbrs-results/manuscript/` |
-| --- | --- |
-| Table 1 and precision gains | `table1.csv`, `precision.json` |
-| Figure 2, independent contrasts | `figure2.csv`, `fig2_contrasts.pdf` |
-| Figure 3, post hoc path comparison | `figure3.csv`, `fig3_paths.pdf` |
-| Table 2, distinct groups | `table2.csv` |
-| Table 3, queue layouts | `table3.csv` |
-| Figure 4, initial comparisons | `figure4.csv`, `fig4_panels.pdf` |
-| Supplementary Table S10 | `table_S10.csv` |
-| Supplementary Tables S12 and S13 | `table_S12.csv`, `table_S13.csv` |
+The same folder contains the numerical plots for Figures 2–4 (`fig2_contrasts.pdf`, `fig3_paths.pdf` and `fig4_panels.pdf`), `precision.json` for the precision gains and `table_S10.csv` for the path-specific intervals.
 
 <details>
 <summary>Check the worked example in Figure 1b–c</summary>
