@@ -44,16 +44,16 @@ for r in follow:
     col={'E1':'caught','E2':'caught','E3':'new','E4':'persistent'}[r['endpoint']]
     d=r['source']
     assert abs((num(d,'DU',col)-num(d,r['comparator'],col))*1000/num(d,'D','requests')-float(r['mean']))<1e-10
-mpl.rcParams.update({'pdf.fonttype':42,'font.size':9,'font.family':'DejaVu Sans','axes.spines.top':False,'axes.spines.right':False,'axes.spines.left':False,'axes.edgecolor':'#6E7881','axes.labelcolor':'#182A38','text.color':'#182A38','xtick.color':'#374958','ytick.color':'#182A38','axes.linewidth':.65,'xtick.labelsize':8,'ytick.labelsize':8.5})
+mpl.rcParams.update({'pdf.fonttype':42,'font.size':9,'font.family':'DejaVu Sans','axes.spines.top':False,'axes.spines.right':False,'axes.spines.left':False,'axes.edgecolor':'#6E7881','axes.labelcolor':'#182A38','text.color':'#182A38','xtick.color':'#374958','ytick.color':'#182A38','axes.linewidth':1.4,'xtick.major.width':1.4,'ytick.major.width':1.4,'lines.markeredgewidth':1.4,'xtick.labelsize':8,'ytick.labelsize':8.5})
 blue='#005D8C'; orange='#B3460B'; ink='#142E44'; grey='#546576'
 def save(fig,name):
-    fig.savefig(out/name,bbox_inches='tight',pad_inches=.055)
+    fig.savefig(out/name,bbox_inches='tight',pad_inches=.055,metadata={'CreationDate':None})
     plt.close(fig)
 def interval(ax,y,x,a,b,color,sym):
-    ax.plot([a,b],[y,y],color=color,lw=1.5,solid_capstyle='round',zorder=2)
+    ax.plot([a,b],[y,y],color=color,lw=1.8,solid_capstyle='round',zorder=2)
     ax.plot(x,y,sym,ms=5,color=color,zorder=3)
 def style(ax):
-    ax.grid(axis='x',color='#DFE5E9',lw=.55)
+    ax.grid(axis='x',color='#DFE5E9',lw=1.4)
     ax.set_axisbelow(True)
     ax.tick_params(axis='y',length=0,pad=5)
 fig,axs=plt.subplots(2,1,figsize=(5.65,3.55),height_ratios=[3,1],gridspec_kw={'hspace':.85,'left':.26,'right':.67,'bottom':.1,'top':.92})
@@ -61,8 +61,8 @@ for ax,items,lim,subtitle,cut in zip(axs,[['E1','E2','E3'],['E4']],[(-.2,6.7),(-
     ax.set_title(subtitle,loc='left',fontsize=9.7,fontweight='bold',x=-.56,pad=7)
     ax.set(xlim=lim,ylim=(-.52,len(items)-.48))
     ax.set_yticks(range(len(items)),[{'E1':'Total vs D','E2':'Total vs U','E3':'New vs D','E4':'Persistent vs D'}[i] for i in items[::-1]])
-    ax.axvline(cut,color='#262A2E',ls=(0,(3,2)),lw=.95)
-    if cut:ax.set_xticks([-.5,-.25,0,.2]);ax.axvline(0,color='#84909B',lw=.8)
+    ax.axvline(cut,color='#262A2E',ls=(0,(3,2)),lw=1.4)
+    if cut:ax.set_xticks([-.5,-.25,0,.2]);ax.axvline(0,color='#84909B',lw=1.4)
     else:ax.set_xticks([0,1,2,3,4,5,6])
     style(ax)
     for i,e in enumerate(items[::-1]):
@@ -82,7 +82,7 @@ for ax,seg,ttl in zip(axs,[six,remaining],['a   Zero-change ties (6 paths)','b  
     ax.set_title(ttl,loc='left',fontsize=9,fontweight='bold',pad=8)
     ax.set_xlim(-1.2,22.5);ax.set_xticks([0,5,10,15,20])
     style(ax)
-    ax.axvline(0,color='#83919A',lw=.7)
+    ax.axvline(0,color='#83919A',lw=1.4)
     for i,m in enumerate(['U','D']):
         for d,offset,col in zip(sources,[.167,-.167],[blue,orange]):
             delta=gain(d,m,seg)
@@ -106,8 +106,8 @@ for ax,metric,panels,cut,title,xlab,xlim in zip(axs,['brier','caught'],[['O','L'
                 interval(ax,i+off,*[float(row[k]) for k in ['mean','lower','upper']],c,s)
     ax.set_yticks(range(len(labels)),labels)
     ax.set_ylim(len(labels)-.45,-.55)
-    ax.axhline(len(panels)-.5,c='#B5C1CD',lw=.7)
-    ax.axvline(cut,c=ink,lw=.9,ls='--')
+    ax.axhline(len(panels)-.5,c='#B5C1CD',lw=1.4)
+    ax.axvline(cut,c=ink,lw=1.4,ls='--')
     ax.set_title(title,loc='left',fontweight='bold',fontsize=9.4,pad=10)
     ax.set_xlabel(xlab,fontsize=8.4)
 fig.text(.12,.04,'●  Start model S',color=blue,fontsize=8.5)
@@ -164,3 +164,53 @@ export("figure4.csv", [{("protocol_id" if k == "hypothesis" else k): v for k, v 
 export("table_S10.csv",s10)
 (out/"precision.json").write_text(json.dumps(precision,indent=2)+"\n",encoding="utf-8")
 print("Verified the 24 initial and 8 independent contrasts. Exported Tables 1, 2, S10 and Figures 2-4.")
+
+
+def component_tests():
+    """Reconstruct the one-sided component tests from paired block differences."""
+    import numpy as np
+    from scipy.stats import t
+
+    rows = []
+    for study, contrasts, keys, unit in (
+        ("followup", follow, ("source", "endpoint"), "block"),
+        ("primary", [r for r in main if r["verdict"] != "DESCRIPTIVE_ONLY"],
+         ("dataset", "panel", "metric", "comparator_slot", "method_id"), "block_id"),
+    ):
+        effects = readcsv(results / study / "block_effects.csv")
+        for contrast in contrasts:
+            block = [r for r in effects if all(r[k] == contrast[k] for k in keys)]
+            n = int(contrast["blocks"])
+            if len(block) != n or len({r[unit] for r in block}) != n:
+                raise ValueError(f"Incomplete or duplicated paired blocks: {contrast}")
+            x = np.array([float(r["effect"]) for r in block], dtype=np.float64)
+            sd = x.std(ddof=1)
+            if not np.isfinite(x).all() or not sd > 0:
+                raise ValueError("A paired test requires finite data and positive variance.")
+            mean, margin = x.mean(), float(contrast["margin"])
+            se = sd / np.sqrt(n)
+            statistic = (mean - margin) / se
+            p = t.sf(statistic, n - 1)
+            radius = t.ppf(0.975, n - 1) * se
+            expected = [float(contrast[k]) for k in ("mean", "sd", "lower", "upper")]
+            np.testing.assert_allclose([mean, sd, mean - radius, mean + radius],
+                                       expected, rtol=0, atol=1e-10)
+            if (p < 0.025) != (float(contrast["lower"]) > margin):
+                raise ValueError("Component P value disagrees with the fixed lower bound.")
+            rows.append(dict(
+                study=study, protocol_id=contrast["hypothesis"],
+                article_hypothesis=article_labels.get(contrast["hypothesis"], ""),
+                source=contrast[keys[0]], panel_or_endpoint=contrast[keys[1]],
+                outcome=contrast.get("measure", contrast.get("metric")),
+                comparator=contrast.get("comparator", contrast.get("method_id")),
+                blocks=n, df=n-1, mean=mean, sd=sd, margin=margin,
+                t_statistic=statistic, raw_p_one_sided=p,
+                lower_95=mean-radius, upper_95=mean+radius, zero_blocks=int((x == 0).sum())))
+    if len(rows) != 32:
+        raise ValueError("Expected 8 independent and 24 initial component tests.")
+    return rows
+
+
+export("table_S14.csv", component_tests())
+print("Verified 32 one-sided component tests and exported Supplementary Table S14.")
+

@@ -18,6 +18,7 @@ The Introduction states the two hypotheses. Methods defines the ranking rule and
 | What motivated combining the signals? | Figure 4 (p. 21) | `figure4.csv` |
 | How many distinct images did the checks reach? | Table 2 (p. 22) | `table2.csv` |
 | What changes when paths compete for checks? | Table 3 (p. 22) and Supplementary Tables S12–S13 | `table3.csv`, `table_S12.csv` and `table_S13.csv` |
+| Which comparisons support the prespecified decisions? | Methods and Supplementary Table S14 (p. S15) | [`table_S14.csv`](./reproduction/evidence/table_S14.csv) |
 
 The CSV files listed here are in the `manuscript/` subfolder of the [full run](#reproduce-the-results). The supplementary material has its own page numbering.
 
@@ -90,7 +91,7 @@ In the initial study of 160,000 separate requests, D and U caught 5,995 and 5,99
 
 ## Does the result depend on the ranking rule or the queue?
 
-**Table 3. Audit precision by queue layout (% of checks).** J fits a single logistic model to the features used by U and the bit-change count. D → U preserves count priority. The last column gives the paired difference in percentage points with an individual 95% interval. J and both alternative layouts are post hoc comparisons.
+**Table 3. Audit precision by queue layout (% of checks).** J fits a single logistic model to the features used by U and the bit-change count. D → U preserves count priority. The last column gives the paired difference in percentage points with an individual two-sided 95% Student interval over 160 COCO or 40 Open Images blocks. J and both alternative layouts are post hoc comparisons.
 
 | Layout | Source | D | U | J | D → U | D → U minus J (points) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -104,6 +105,12 @@ In the initial study of 160,000 separate requests, D and U caught 5,995 and 5,99
 **Same path, same quota.** D → U found 94 more failed requests than J on COCO and ten more on Open Images. The Open Images interval includes zero. J found 14 and four more new failures, respectively. These results support combining the signals but give limited evidence for preferring count priority to joint fitting.
 
 **Mixed paths.** We reshuffled each block into 20 queues of 100 requests and checked ten per queue. We averaged 100 reassignments within each original block before estimating uncertainty. The gains over D fell to 1.04 and 0.92 percentage points. All new failures had zero changes. Requests with positive counts usually filled the quota, leaving D → U just 0.34 and 0.01 new detections on average per reassignment across each entire source. Pooling 200 checks across all 2,000 requests in a block left D and D → U with no new detections. A higher overall precision can therefore conceal a loss of new failures.
+
+## Reading the 32 component tests
+
+[Supplementary Table S14](./reproduction/evidence/table_S14.csv) reports the eight independent comparisons in Figure 2 and the 24 initial comparisons in Figure 4. The full run calculates the block mean, sample standard deviation, t statistic and one-sided P value from paired differences. Each row gives the threshold (`margin`), block count, degrees of freedom, unadjusted component probability (`raw_p_one_sided`) and individual 95% interval. The original fixed-sequence decisions use the unrounded lower bounds. Descriptive held-out Brier comparisons and post hoc analyses are outside these tests.
+
+For persistent failures on Open Images, the mean gain over D was −0.025 per 1,000 requests. The 95% interval [−0.1784, 0.1284] includes zero. The one-sided P value of 1.1191 × 10⁻⁷ tests the lower limit of −0.5. It supports noninferiority. It does not establish an increase in persistent detections.
 
 ## Reproduce the results
 
@@ -123,6 +130,7 @@ The first check verifies SHA-256 digests for 106 reconstructed files and five su
 
 ```powershell
 Get-Content ../mbrs-results/verification.json
+Import-Csv ../mbrs-results/manuscript/table_S14.csv | Format-Table study,source,panel_or_endpoint,comparator,margin,t_statistic,raw_p_one_sided
 Import-Csv ../mbrs-results/manuscript/table3.csv | Format-Table
 Import-Csv ../mbrs-results/manuscript/table1.csv | Where-Object method -eq DU
 Import-Csv ../mbrs-results/manuscript/figure2.csv | Format-Table source,hypothesis,measure,comparator,mean,lower,upper,status
