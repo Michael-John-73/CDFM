@@ -76,8 +76,8 @@ In the initial study of 160,000 separate requests, D and U caught 5,995 and 5,99
 Use **Python 3.12** with the standard zlib implementation. The following PowerShell commands start from a fresh checkout. The calculation runs offline after installation. It uses the recorded measurements and outcomes and needs no GPU or image downloads.
 
 ```powershell
-git clone https://github.com/Michael-John-73/DMMFPA.git
-Set-Location DMMFPA
+git clone https://github.com/Michael-John-73/CDFM.git
+Set-Location CDFM
 py -3.12 -m venv .venv
 $python = ".\.venv\Scripts\python.exe"
 & $python -m pip install -r reproduction/requirements.txt
